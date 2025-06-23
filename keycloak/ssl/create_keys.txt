@@ -1,0 +1,8 @@
+# Create private key
+openssl genrsa -out idb.key
+
+# Create csr
+openssl req -new -key idb.key -out idb.csr
+
+# Create certificate
+openssl x509 -req -in idb.csr -signkey idb.key -days 3650 -out idb.crt  -extfile idb.ext

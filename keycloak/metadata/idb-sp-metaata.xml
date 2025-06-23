@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<md:EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="https://idb:8443/realms/adfs-idb" ID="ID_dace2ace-af68-4082-b2aa-8f1aae49e40f">
+  <md:SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" AuthnRequestsSigned="true" WantAssertionsSigned="true">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo>
+        <ds:KeyName>jNYK_3yO-g27zyLGk1AYKv41jd9AnUFUsPzCUbYQR5k</ds:KeyName>
+        <ds:X509Data>
+          <ds:X509Certificate>MIICnzCCAYcCBgGXk5mhaTANBgkqhkiG9w0BAQsFADATMREwDwYDVQQDDAhhZGZzLWlkYjAeFw0yNTA2MjExNzQ1MDhaFw0zNTA2MjExNzQ2NDhaMBMxETAPBgNVBAMMCGFkZnMtaWRiMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzCzqMSLSuxuiYNHJWK4MnCVaQFS3AGOmkoSIZPVnrylAhJxTMUfzp7Kg6i5/ZtvkRlUnYtFvcm3PoDAlQMrYT/VF0AiaWFHEpBLvd7JNEqoX7BBbuSfpFN2pcHyjPDplykuS9OgMndbZ7keMLai31cwLORhH0lGwDLuUC2GzF1JWP2I/nyKvUpjRmtfFFuNOyu/pkFXkb2EZHa2KILeJmYWaIs3f19XjmR/J/u81uG6kfvtAgjP3f0OqqyyLwySuBM7mJIrTucM0PXBykor/eviUaQxYrO5I1eJhCDcn3I1wo6eFSxoFtXGK8G4SMh4hdzVg6MvmdqDIJ/T41/XbuQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQC+LrqksPgBL+KOzl7hv7X0TtN28oebKDsME4IaL86HsHspRW3oK8fox0527w+GnWN8sg0rPknt4WMtxXQwvPawMRnbGNu58BrUIVMfvwkRnhcqNQYjUEv50QJ1knIu1GPoWCqf1JWF6rEW8xv+p/r55FnQ016+ZRHPp7VQgGih56sIIJaIsnXL/yipNgAHv0O/61esTYw9QHLHaMpRyalXU+CIBxNYv48Bssz4ic4KIFZrKG5jXnecQ6ngfhCSzjxg1CIQVvcVLuTM9GQ0gP8vwqvNHQCJa2UPkg4uCGVo/Ir8S1tCyS/zwSqKYCUS710I8UuvGQJ/sOHIh8r3qR07</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://idb:8443/realms/adfs-idb/broker/saml/endpoint"/>
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</md:NameIDFormat>
+    <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://idb:8443/realms/adfs-idb/broker/saml/endpoint" isDefault="true" index="1"/>
+    <md:AttributeConsumingService isDefault="true" index="0">
+      <md:ServiceName xml:lang="en">adfs-idb</md:ServiceName>
+      <md:RequestedAttribute Name="givenName" FriendlyName="givenName" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri"/>
+      <md:RequestedAttribute Name="surname" FriendlyName="surname" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri"/>
+    </md:AttributeConsumingService>
+  </md:SPSSODescriptor>
+</md:EntityDescriptor>

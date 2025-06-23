@@ -1,0 +1,19 @@
+# Create private keys
+openssl genrsa -out adfs-idb-sign.key
+openssl genrsa -out adfs-idb-encrypt.key
+
+# Create csr
+openssl req -new -key adfs-idb-sign.key -out adfs-idb-sign.csr
+openssl req -new -key adfs-idb-encrypt.key -out adfs-idb-encrypt.csr
+
+# Create certificate
+openssl x509 -req -in adfs-idb-sign.csr -signkey adfs-idb-sign.key -days 3650 -out adfs-idb-sign.crt
+openssl x509 -req -in adfs-idb-encrypt.csr -signkey adfs-idb-encrypt.key -days 3650 -out adfs-idb-encrypt.crt
+
+# Create pkcs12
+openssl pkcs12 -export -in adfs-idb-sign.crt -inkey adfs-idb-sign.key -out adfs-idb-sign.p12 -name adfs-idb-sign
+openssl pkcs12 -export -in adfs-idb-encrypt.crt -inkey adfs-idb-encrypt.key -out adfs-idb-encrypt.p12 -name adfs-idb-encrypt
+
+# Create keystore
+keytool -importkeystore -srckeystore adfs-idb-sign.p12 -srcstoretype PKCS12 -destkeystore adfs-idb-sign.jks -deststoretype JKS -srcstorepass qwe123 -deststorepass qwe123 -alias adfs-idb-sign
+keytool -importkeystore -srckeystore adfs-idb-encrypt.p12 -srcstoretype PKCS12 -destkeystore adfs-idb-encrypt.jks -deststoretype JKS -srcstorepass qwe123 -deststorepass qwe123 -alias adfs-idb-encrypt

@@ -1,0 +1,87 @@
+name: keycloak
+
+services:
+  identity-broker:
+    image: keycloak/keycloak:26.2.5
+    ports:
+      - 8443:8443
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/server.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/server.key
+      KC_HTTP_ENABLED: true
+      KC_HOSTNAME: https://idb:8443
+      KC_HOSTNAME_ADMIN: https://idb-admin:8443      
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-idb/idb-db
+      KC_DB_USERNAME: idb
+      KC_DB_PASSWORD: idb   
+    volumes:
+       - ./ssl/idb.crt:/opt/keycloak/conf/server.crt
+       - ./ssl/idb.key:/opt/keycloak/conf/server.key
+       - ./ssl/cacerts:/etc/pki/ca-trust/extracted/java/cacerts
+       - ./ssl/samlkeys/adfs-idb-sign.jks:/opt/keycloak/conf/adfs-idb-sign.jks
+       - ./ssl/samlkeys/adfs-idb-encrypt.jks:/opt/keycloak/conf/adfs-idb-encrypt.jks
+    command: start
+    depends_on:
+      - postgres-idb      
+    networks:
+       - keycloak_network
+
+  identity-provider:
+    image: keycloak/keycloak:26.2.5
+    ports:
+      - 8543:8443
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/server.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/server.key
+      KC_HTTP_ENABLED: true
+      KC_HOSTNAME: https://idp:8543
+      KC_HOSTNAME_ADMIN: https://idp-admin:8543
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-idp/idp-db
+      KC_DB_USERNAME: idp
+      KC_DB_PASSWORD: idp
+    volumes:
+       - ./ssl/idp.crt:/opt/keycloak/conf/server.crt
+       - ./ssl/idp.key:/opt/keycloak/conf/server.key
+       - ./ssl/cacerts:/etc/pki/ca-trust/extracted/java/cacerts
+    command: start
+    depends_on:
+      - postgres-idp
+    networks:
+       - keycloak_network       
+
+  postgres-idp:
+    image: postgres:16.9
+    volumes:
+      - postgres_idp_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: idp-db
+      POSTGRES_USER: idp
+      POSTGRES_PASSWORD: idp
+    networks:
+       - keycloak_network 
+
+  postgres-idb:
+    image: postgres:16.9
+    volumes:
+      - postgres_idb_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: idb-db
+      POSTGRES_USER: idb
+      POSTGRES_PASSWORD: idb
+    networks:
+       - keycloak_network             
+    
+volumes:
+  postgres_idb_data:
+  postgres_idp_data:
+
+networks:
+  keycloak_network:  
+
+      
