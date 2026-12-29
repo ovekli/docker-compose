@@ -1,0 +1,89 @@
+server:
+  port: 8010
+
+spring:
+  application:
+    name: OIDF-Registry
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: always
+    cookie:
+      name: SESSION
+      same-site: lax
+      secure: false
+      http-only: true
+      path: /    
+  datasource:
+    url: jdbc:mariadb://192.168.243.202:3307/registry
+    username: registry
+    password: 45743523-DE8C-45FE-BD3D-36A5E17922AC
+  security:
+    oauth2:
+      client:
+        registration:
+          oidf-admin: # Or your chosen registration ID
+            client-id: oidf-entity-registry
+            client-authentication-method: private_key_jwt
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          oidf-admin:
+            issuer-uri: http://keycloak-macos:8080/realms/oidf-realm  
+      resourceserver:
+        jwt:
+          public-key-location: file:../config/local/snake-oil.pem
+          audiences: account
+
+iam:
+  security:
+    client:
+      credential:
+        bundle: federationapi          
+
+credential:
+  bundles:
+    keystore:
+      signkey:
+        location: file:../config/local/snake-oil.p12
+        password: EBA4286F-4C20-4BAF-BE54-95FA31646DF5
+        type: JKS
+    jks:
+      federationapi:
+        store-reference: signkey
+        name: "FederationAPI-JWKSignkey"
+        key:
+          alias: snake-oil
+          key-password: EBA4286F-4C20-4BAF-BE54-95FA31646DF5
+
+openid:
+  federation:
+    registry:
+      federation_service_api:
+        issuer: "http://oidf-registry.example.org"
+        sign_key_alias: federationapi
+        notification_active: true
+        notifications:
+          - endpoint: http://www.swedenconnect.se/sc/notify
+            instance_id: 123e4567-e89b-12d3-a456-426614174000
+          - endpoint: http://www.swedenconnect.se/ena/notify
+            instance_id: 223e4567-e89b-12d3-a456-426614174001
+      instances:
+        - instance_id: "20A0AAF5-6E2A-4612-AAEE-A489B86B7C25"
+          name: "Example Organization"
+          base_url: "https://registry.swedenconnect.se/oidf"
+          function_groups:
+            - "example-organization"
+        - instance_id: "34A03B18-C2EA-4659-9236-B983CD173C6F"
+          name: "Example Organization 2"
+          base_url: "https://registry.ena.se/oidf"
+          function_groups:
+            - "example-organization-2"
+
+logging:
+  level:
+    se.swedenconnect.oidf: debug

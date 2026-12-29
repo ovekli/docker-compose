@@ -1,0 +1,24 @@
+services:
+  keycloak-macos:
+    container_name: keycloak-macos
+    image: keycloak/keycloak:26.8.2
+    ports:
+      - 8080:8080
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HTTP_ENABLED: true
+    volumes:
+       - local_keycloak_data:/opt/keycloak/data
+    command: start-dev
+    networks:
+       - shared_net
+    
+networks:
+  shared_net:
+    external: true
+    name: local_app-network  
+
+volumes:
+  local_keycloak_data: 
+      

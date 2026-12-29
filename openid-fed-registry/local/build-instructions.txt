@@ -1,0 +1,2 @@
+# Generate build with maven command:
+mvn spring-boot:build-image -pl service -Dspring-boot.build-image.imageName=swedenconnect/openid-fed-registry:1.0.5-SNAPSHOT -Dspring-boot.run.arguments="--spring.profiles.active=docker --spring.config.import=../config/local/application-docker.yml"
