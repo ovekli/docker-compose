@@ -1,0 +1,13 @@
+# Generate build with maven command:
+mvn clean install -DskipTests
+cd oidf-services
+mvn jib:dockerBuild@local -Djib.from.platforms=linux/arm64
+
+docker run -v ./src/main/resources:/config -e SPRING_PROFILES_ACTIVE=demo -e SPRING_CONFIG_ADDITIONAL_LOCATION=/config/ local/oidf-services:latest 
+
+
+docker run --rm -v ./src/main/resources:/config -e SPRING_PROFILES_ACTIVE=demo -e SPRING_CONFIG_IMPORT="optional:file:/config/application-demo.yml" local/oidf-services:latest 
+
+docker run --rm -v ./src/main/resources:/config local/oidf-services:latest  --spring.config.additional-location=file:/config/ --spring.profiles.active=demo
+
+./src/main/resources:/config

@@ -2,6 +2,12 @@ server:
   port: 8010
 
 spring:
+  ssl:
+    bundle:
+      pem:
+        trust-bundle:
+          truststore:
+            certificate: "file:/config/local/caddy-root.crt"
   application:
     name: OIDF-Registry
   session:
@@ -63,6 +69,10 @@ credential:
 openid:
   federation:
     registry:
+      entity-configuration-loader:
+        enabled: true
+        enable-local-ip-address-ranges: true    
+        trust_bundle_alias: "trust-bundle"
       federation_service_api:
         issuer: "http://oidf-registry.example.org"
         sign_key_alias: federationapi
@@ -75,9 +85,13 @@ openid:
       instances:
         - instance_id: "20A0AAF5-6E2A-4612-AAEE-A489B86B7C25"
           name: "Example Organization"
-          base_url: "https://registry.swedenconnect.se/oidf"
+          #base_url: "https://registry.swedenconnect.se/oidf"
+          base_url: "https://oidf-https-proxy:8443"
           function_groups:
             - "example-organization"
+          oidf_service_api_validation_key:
+            name: OidfService
+            base64_encoded_public_jwk: "eyJrdHkiOiJSU0EiLCJ4NXQjUzI1NiI6IjA3TG9GNU01djgtNGJwZEV4RjhWSGdaTnVJNjl5bk5CWUJDbkx6eEp4ejgiLCJuYmYiOjE3MzgyMzk0NDMsImUiOiJBUUFCIiwia2lkIjoiNjk5ODEwODY2NDEyNTk2NzY1OTk2MDgzOTA3NzY1MDg1MzcwNTM1NjYwOTA5MjM5IiwiZXhwIjoyMDUzNTk5NDQzLCJpYXQiOjE3MzgyMzk0NDMsIm4iOiJ6NUljZkNwN3BBMWxYdGY2SXhaQllIN0ZMZjdhQlZaS3NPc2pvcWhLN2tmRGcwOUVaWnhJdjA3OEZ6ZDFLRDNXc2xRWXNTUFhBbGhjVUZlQXJpSmhrNzA2bkQ0Rnd1TVAwTUhoT2lNWERwSlZqNzRmU2xoUjR4WlEyMXBRYVhyc3loSGdkZEh3THVoSzd2TktGVzItb3dmU0R4VTJoVUdLUE5YbmFqam5UbkZwMlI3QlgtVXVpcVdaV0dLQjA5dVlGUkpfeTdCbkJ0Tm9pU082R0w1WFhmUlhKRnVVWVN1c0lZQkJSa1p1czduVmVxNHlEVDBGTVBHdWpmcHdOOFJMaHNlTmFZTDVldktXTmVHQlJ2YkZ4b1hPYV9YRXpOZkNGVHBRaENQdVVQUEdERjNWM0Nubkd2bWJKY0JTeVpHQkYydmJvYVhkRERrLUUyOElQbGloVURYeEdlekg0bGp1bWlkYTVCbmdkdDEtV1hYQzR5dTRUT2s5OXJ0bldYSzRqSnVON1ZNbC1RelRmLWR4bHZvZFVvMVZaUVFtVDlyanhQektIRVpRU2tFMHl2TVFmZTM1NlFwSFNBY0t1SG9ScDlYSW95Y29TdWpXLWhQam9ReTUyaG5DeHRIMVZuUThFNmlua0N0TlUzR1J3TDV2RVVGQmdsQnhVekFnUThZaG1YdnF0c3pyZUxuaXdUSDItUkZlblJja3prbVN6U0pRYU5OOEMxYnB6eUVaYnZoQWdYNkZnaEJwNnVfNGxlZFJEV2NYZjAwbWNyNlFBcmtLMDd6azJKeXNvbVlCbTh5V3JkNzBmQ19pMVFIdHVYd1lFUVM5YlVHQUc4RFd6WkRzaFdCRExwOU9hUzJfVmNJMXdPX2Z0cmo2OGR6U2dQbjZGS2dEVVBEUkRoYyJ9Cg=="
         - instance_id: "34A03B18-C2EA-4659-9236-B983CD173C6F"
           name: "Example Organization 2"
           base_url: "https://registry.ena.se/oidf"

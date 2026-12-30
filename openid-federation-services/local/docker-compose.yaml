@@ -1,0 +1,22 @@
+services:
+  openid-fed-service:
+    container_name: openid-fed-service
+    image: swedenconnect/oidf-services:1.1.2
+    ports:
+      - 9080:8080
+      - 9081:8081
+    environment:
+      KSPRING_PROFILES_ACTIVE: docker
+    volumes:
+       - ./config:/config/local
+    command: 
+      - --spring.config.additional-location=file:/config/local/ 
+      - --spring.profiles.active=demo
+    networks:
+       - shared_net
+   
+networks:
+  shared_net:
+    external: true
+    name: local_app-network  
+      

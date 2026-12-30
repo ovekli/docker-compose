@@ -1,0 +1,16 @@
+services:
+  oidf-https-proxy:
+    container_name: oidf-https-proxy
+    image: caddy:alpine
+    ports:
+      - 8443:8443
+    volumes:
+       - ./config:/etc/caddy
+    networks:
+       - shared_net
+   
+networks:
+  shared_net:
+    external: true
+    name: local_app-network  
+      

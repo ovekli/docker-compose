@@ -1,0 +1,1 @@
+docker cp <caddy-container>:/data/caddy/pki/authorities/local/root.crt ./caddy-root.crt
